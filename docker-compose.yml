@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  odoo:
+    build:
+      context: .
+      args:
+        ODOO_UID: ${ODOO_UID}
+        ODOO_GID: ${ODOO_GID}
+    image: odoo19:local
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGPORT: 5432
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      ODOO_PY_COLORS: "1"
+    ports:
+      - "127.0.0.1:${ODOO_PORT}:8069"
+    volumes:
+      - ./odoo:/opt/odoo
+      - ./odoo.conf:/etc/odoo/odoo.conf:ro
+      - ./data/odoo:/var/lib/odoo
+    restart: unless-stopped

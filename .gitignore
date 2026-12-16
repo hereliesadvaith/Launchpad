@@ -1,0 +1,5 @@
+odoo/
+data/
+packages/
+.claude/
+.env

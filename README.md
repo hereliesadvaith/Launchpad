@@ -110,6 +110,7 @@ Database connection settings come from `.env` through the `PGHOST`, `PGUSER` and
 6. **Build and start**
 
    ```bash
+   mkdir -p data/odoo         # create it as you; if Docker creates it, it is owned by root
    docker compose up -d --build
    docker compose ps          # db and odoo should both show (healthy)
    ```

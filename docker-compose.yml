@@ -31,6 +31,14 @@ services:
       PGUSER: ${POSTGRES_USER}
       PGPASSWORD: ${POSTGRES_PASSWORD}
       ODOO_PY_COLORS: "1"
+    healthcheck:
+      # Odoo's own endpoint; db_server_status=1 also fails if Postgres is unreachable.
+      # Python is used because the image has no curl.
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8069/web/health?db_server_status=1', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
     ports:
       - "127.0.0.1:${ODOO_PORT}:8069"
     volumes:

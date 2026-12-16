@@ -9,7 +9,7 @@ Unlike the official `odoo` image (which installs the packaged release), this ima
 | Service | Image | Notes |
 |---|---|---|
 | `db` | `postgres:15` | Healthchecked; Odoo waits for it |
-| `odoo` | `odoo19:local` (built from `Dockerfile`) | Debian 12, Python 3.11, patched wkhtmltopdf |
+| `odoo` | `odoo19:local` (built from `Dockerfile`) | Debian 12, Python 3.11, patched wkhtmltopdf, rtlcss |
 
 Why Postgres 15: Debian 12 ships `postgresql-client` 15, and `pg_dump` can't dump a newer server. Matching versions keeps database backup/duplicate working from the database manager. Odoo 19 supports PostgreSQL 13 or later.
 

@@ -21,6 +21,7 @@ services:
         ODOO_UID: ${ODOO_UID}
         ODOO_GID: ${ODOO_GID}
     image: odoo19:local
+    init: true
     depends_on:
       db:
         condition: service_healthy

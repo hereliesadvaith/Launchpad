@@ -11,11 +11,17 @@ COPY packages/ /tmp/packages/
 RUN apt-get update && apt-get install -y --no-install-recommends \
         python3 python3-venv python3-dev build-essential \
         libpq-dev libldap-dev libsasl2-dev libxml2-dev libxslt1-dev \
-        libjpeg-dev zlib1g-dev libffi-dev libssl-dev \
-        postgresql-client node-less ca-certificates \
+        libjpeg-dev zlib1g-dev libffi-dev libssl-dev libmagic1 \
+        postgresql-client ca-certificates \
         fontconfig fonts-noto-cjk xfonts-75dpi xfonts-base libxrender1 libxext6 \
     && apt-get install -y --no-install-recommends /tmp/packages/*.deb \
     && rm -rf /var/lib/apt/lists/* /tmp/packages
+
+# rtlcss: mirrors CSS for right-to-left languages (Arabic, Hebrew, ...)
+RUN apt-get update && apt-get install -y --no-install-recommends npm \
+    && npm install -g rtlcss \
+    && npm cache clean --force \
+    && rm -rf /var/lib/apt/lists/*
 
 # Python dependencies
 COPY odoo/requirements.txt /tmp/requirements.txt
